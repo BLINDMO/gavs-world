@@ -1,0 +1,94 @@
+/* ============================================
+   MODAL — less oppressive backdrop, cleaner chrome
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 8, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.modal {
+  background: linear-gradient(180deg, #1a1a28 0%, #12121c 100%);
+  border: 1px solid #3a3a50;
+  border-radius: 16px;
+  overflow: hidden;
+  max-height: 612px; /* 85% of 720px base height */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6),
+              0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+/* Sizes */
+.modal-small {
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-medium {
+  width: 100%;
+  max-width: 600px;
+}
+
+.modal-large {
+  width: 100%;
+  max-width: 900px;
+}
+
+.modal-fullscreen {
+  width: calc(100% - 48px);
+  height: calc(100% - 48px);
+  max-width: none;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2a2a3c;
+}
+
+.modal-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f0f0f5;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #6b6b80;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.modal-close:hover {
+  background: #2a2a3c;
+  color: #f0f0f5;
+}
+
+/* Content */
+.modal-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}

@@ -1,0 +1,113 @@
+/* ============================================
+   TUTORIAL OVERLAY
+   ============================================ */
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 8, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.tutorial-modal {
+  background: linear-gradient(180deg, #1a1a28 0%, #12121c 100%);
+  border: 1px solid #4ea8de;
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 32px rgba(78, 168, 222, 0.2);
+}
+
+.tutorial-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #4ea8de 0%, #2563a0 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f0f0f5;
+}
+
+.tutorial-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: #f0f0f5;
+  margin-bottom: 14px;
+}
+
+.tutorial-content {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #a8a8b8;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.tutorial-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2a2a3c;
+  transition: all 0.2s ease;
+}
+
+.progress-dot.active {
+  background: #4ea8de;
+  transform: scale(1.2);
+}
+
+.progress-dot.completed {
+  background: #38b764;
+}
+
+.tutorial-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.skip-btn {
+  background: none;
+  border: none;
+  color: #6b6b80;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.skip-btn:hover {
+  color: #a8a8b8;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tutorial-modal { padding: 22px 18px; }
+  .tutorial-icon { width: 48px; height: 48px; font-size: 1.1rem; }
+  .tutorial-title { font-size: 1.2rem; }
+  .tutorial-content { font-size: 0.85rem; }
+  .tutorial-actions { flex-direction: column; gap: 10px; }
+  .tutorial-actions button { width: 100%; }
+  .skip-btn { order: 1; }
+}

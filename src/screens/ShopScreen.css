@@ -1,0 +1,265 @@
+/* ============================================
+   SHOP SCREEN
+   ============================================ */
+
+.shop-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: url('/assets/backgrounds/shop_background.png') center center / cover no-repeat;
+  padding: 20px 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.shop-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 7, 12, 0.7);
+  pointer-events: none;
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.shop-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: #f0c850;
+}
+
+.coins-display-large {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #16161f;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid #c8a030;
+}
+
+.coins-display-large .coin-icon {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #f0c850 0%, #e09520 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #07070c;
+}
+
+.coins-display-large .coin-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f0c850;
+}
+
+.shop-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.packs-grid {
+  display: flex;
+  gap: 28px;
+}
+
+.pack-card {
+  width: 260px;
+  background: linear-gradient(180deg, #1a1a28 0%, #12121c 100%);
+  border: 1px solid var(--pack-color);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.pack-card:hover {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--pack-color) 30%, transparent);
+  transform: translateY(-3px);
+}
+
+.pack-image {
+  height: 160px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #2a2a3c;
+  overflow: hidden;
+}
+
+.pack-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.pack-card:hover .pack-img {
+  transform: scale(1.05);
+}
+
+.pack-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  border: 1px dashed var(--pack-color);
+}
+
+.pack-cards-count {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--pack-color);
+}
+
+.pack-cards-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b6b80;
+  letter-spacing: 0.2em;
+}
+
+.pack-info {
+  padding: 18px;
+}
+
+.pack-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  color: var(--pack-color);
+  margin-bottom: 6px;
+}
+
+.pack-description {
+  font-size: 0.85rem;
+  color: #a8a8b8;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.pack-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.pack-price .coin-icon.small {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #f0c850 0%, #e09520 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: #07070c;
+}
+
+.pack-price span:last-child {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f0c850;
+}
+
+.pack-info button {
+  width: 100%;
+}
+
+/* Pack Opening Modal */
+.pack-opening {
+  text-align: center;
+}
+
+.opened-cards {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  perspective: 1000px;
+}
+
+.opened-card {
+  transform-style: preserve-3d;
+}
+
+.opened-card:not(.revealed) {
+  transform: rotateY(180deg);
+}
+
+.card-back-opening {
+  width: 120px;
+  height: 168px;
+  background: linear-gradient(135deg, #1e1e2c 0%, #16161f 100%);
+  border: 2px solid #6930c3;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #9b5de5;
+}
+
+.opening-actions {
+  margin-top: 24px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .shop-screen { padding: 16px; }
+  .shop-header { margin-bottom: 20px; }
+  .packs-grid { flex-wrap: wrap; gap: 20px; justify-content: center; }
+  .pack-card { width: 220px; }
+  .pack-image { height: 130px; }
+  .pack-cards-count { font-size: 2rem; }
+  .opened-cards { flex-wrap: wrap; gap: 10px; }
+  .card-back-opening { width: 100px; height: 140px; }
+}
+
+@media (max-width: 480px) {
+  .shop-screen { padding: 12px; }
+  .shop-header { flex-wrap: wrap; gap: 10px; }
+  .shop-header h1 { font-size: 1.2rem; }
+  .coins-display-large { padding: 6px 12px; }
+  .coins-display-large .coin-value { font-size: 1rem; }
+  .packs-grid { flex-direction: column; gap: 14px; width: 100%; }
+  .pack-card { width: 100%; max-width: 280px; }
+  .pack-image { height: 110px; }
+  .pack-cards-count { font-size: 1.8rem; }
+  .pack-info { padding: 14px; }
+  .pack-name { font-size: 1rem; }
+  .pack-price span:last-child { font-size: 1.15rem; }
+  .opened-cards { gap: 8px; }
+  .card-back-opening { width: 80px; height: 112px; font-size: 1.8rem; }
+}
+
+@media (max-width: 360px) {
+  .shop-header { justify-content: center; text-align: center; }
+  .back-btn { width: 100%; }
+  .pack-card { max-width: 100%; }
+  .pack-image { height: 90px; }
+}

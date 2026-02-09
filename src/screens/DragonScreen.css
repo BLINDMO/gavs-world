@@ -1,0 +1,351 @@
+/* ============================================
+   DRAGON COMPANION SCREEN
+   ============================================ */
+
+.dragon-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #07070c;
+  padding: 20px 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dragon-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/backgrounds/dragon_den.png') center center / cover no-repeat;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.dragon-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(155, 93, 229, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 30% 20%, rgba(232, 72, 85, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(7, 7, 12, 0.3) 0%, rgba(7, 7, 12, 0.7) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dragon-header,
+.dragon-content {
+  position: relative;
+  z-index: 2;
+}
+
+.dragon-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.dragon-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: #b47aff;
+}
+
+.dragon-content {
+  flex: 1;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.dragon-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dragon-image-area {
+  margin-bottom: 20px;
+}
+
+.dragon-sprite {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #2a1a46 0%, #16161f 100%);
+  border: 2px solid #9b5de5;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.dragon-sprite.mood-happy {
+  border-color: #38b764;
+  box-shadow: 0 0 24px rgba(56, 183, 100, 0.2);
+}
+
+.dragon-sprite.mood-neutral {
+  border-color: #f59e0b;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.2);
+}
+
+.dragon-sprite.mood-sad {
+  border-color: #e84855;
+  box-shadow: 0 0 24px rgba(232, 72, 85, 0.2);
+}
+
+.dragon-stage-label {
+  position: absolute;
+  top: 14px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  color: #9b5de5;
+  letter-spacing: 0.2em;
+}
+
+.dragon-mood-face {
+  font-size: 4.5rem;
+  margin-bottom: 12px;
+}
+
+.dragon-placeholder-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #6b6b80;
+  letter-spacing: 0.1em;
+}
+
+.dragon-name-area {
+  text-align: center;
+}
+
+.dragon-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f0f0f5;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.dragon-name:hover {
+  color: #b47aff;
+}
+
+.edit-icon {
+  font-size: 1rem;
+  color: #6b6b80;
+  margin-left: 8px;
+}
+
+.dragon-stage-name {
+  color: #a8a8b8;
+  font-size: 0.95rem;
+}
+
+/* Dragon Info Panel */
+.dragon-info {
+  width: 380px;
+}
+
+.dragon-stats {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #16161f;
+  border: 1px solid #2a2a3c;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b6b80;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f0f0f5;
+}
+
+.stat-value.mood-happy { color: #38b764; }
+.stat-value.mood-neutral { color: #f59e0b; }
+.stat-value.mood-sad { color: #e84855; }
+
+.xp-section {
+  margin-bottom: 20px;
+}
+
+.xp-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: #a8a8b8;
+}
+
+.xp-bar-large {
+  height: 14px;
+  background: #16161f;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.xp-bar-large .xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9b5de5 0%, #6930c3 100%);
+  transition: width 0.3s ease;
+}
+
+.evolution-info {
+  background: rgba(155, 93, 229, 0.08);
+  border: 1px solid rgba(155, 93, 229, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.evolution-label {
+  font-size: 0.8rem;
+  color: #a8a8b8;
+}
+
+.evolution-target {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #b47aff;
+}
+
+.ability-card {
+  background: #16161f;
+  border: 1px solid #2a2a3c;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.ability-card h3 {
+  font-size: 0.7rem;
+  color: #6b6b80;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.ability-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  color: #b47aff;
+  margin-bottom: 8px;
+}
+
+.ability-description {
+  font-size: 0.85rem;
+  color: #a8a8b8;
+  line-height: 1.5;
+}
+
+.dragon-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.dragon-actions button {
+  flex: 1;
+}
+
+.action-message {
+  margin-top: 14px;
+  padding: 10px;
+  background: rgba(56, 183, 100, 0.08);
+  border: 1px solid rgba(56, 183, 100, 0.3);
+  border-radius: 8px;
+  text-align: center;
+  color: #38b764;
+  font-size: 0.85rem;
+}
+
+/* Rename Modal */
+.rename-modal input {
+  width: 100%;
+  padding: 12px 16px;
+  background: #16161f;
+  border: 1px solid #2a2a3c;
+  border-radius: 8px;
+  color: #f0f0f5;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.rename-modal input:focus {
+  border-color: #9b5de5;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .dragon-screen { padding: 16px; }
+  .dragon-content { flex-direction: column; gap: 24px; }
+  .dragon-sprite { width: 240px; height: 240px; }
+  .dragon-info { width: 100%; max-width: 380px; }
+  .dragon-mood-face { font-size: 3.5rem; }
+}
+
+@media (max-width: 480px) {
+  .dragon-screen { padding: 12px; overflow-y: auto; }
+  .dragon-header { gap: 14px; flex-wrap: wrap; }
+  .dragon-header h1 { font-size: 1.2rem; }
+  .dragon-content { gap: 20px; padding-bottom: 20px; }
+  .dragon-sprite { width: 200px; height: 200px; }
+  .dragon-mood-face { font-size: 3rem; margin-bottom: 8px; }
+  .dragon-stage-label { font-size: 0.6rem; top: 10px; }
+  .dragon-placeholder-text { font-size: 0.7rem; }
+  .dragon-name { font-size: 1.4rem; }
+  .dragon-stage-name { font-size: 0.8rem; }
+  .dragon-info { max-width: 100%; }
+  .dragon-stats { gap: 10px; margin-bottom: 14px; }
+  .stat-card { padding: 10px; }
+  .stat-label { font-size: 0.6rem; }
+  .stat-value { font-size: 1.2rem; }
+  .xp-bar-large { height: 10px; }
+  .ability-card { padding: 14px; margin-bottom: 14px; }
+  .ability-name { font-size: 0.95rem; }
+  .ability-description { font-size: 0.75rem; }
+  .dragon-actions { gap: 10px; flex-wrap: wrap; }
+  .dragon-actions button { min-width: calc(50% - 5px); }
+}
+
+@media (max-width: 360px) {
+  .dragon-sprite { width: 180px; height: 180px; }
+  .dragon-mood-face { font-size: 2.5rem; }
+  .dragon-stats { flex-wrap: wrap; }
+  .stat-card { flex: 1 1 calc(50% - 5px); }
+  .dragon-actions button { flex: 1 1 100%; }
+}

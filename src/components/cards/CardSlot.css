@@ -1,0 +1,75 @@
+/* ============================================
+   CARD SLOT — sized to match new GameCard sizes
+   Creature slot: 68x94  |  Trap slot: 60x84
+   ============================================ */
+
+.card-slot {
+  width: 68px;
+  height: 94px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s cubic-bezier(0.33, 1, 0.68, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card-slot-empty {
+  background: rgba(22, 22, 31, 0.5);
+  border: 2px dashed #3a3a50;
+}
+
+.card-slot-trap {
+  width: 60px;
+  height: 84px;
+}
+
+.card-slot-trap.card-slot-empty {
+  border-color: rgba(56, 183, 100, 0.35);
+  background: rgba(56, 183, 100, 0.06);
+}
+
+.slot-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.5rem;
+  color: #505068;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Valid target state */
+.card-slot.valid-target {
+  border-color: #38b764;
+  border-style: solid;
+  background: rgba(56, 183, 100, 0.12);
+  animation: targetPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes targetPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(56, 183, 100, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(56, 183, 100, 0.6); }
+}
+
+/* Attack target state */
+.card-slot.attack-target {
+  border-color: #e84855;
+  border-style: solid;
+  background: rgba(232, 72, 85, 0.12);
+  animation: attackTargetPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes attackTargetPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(232, 72, 85, 0.4); }
+  50% { box-shadow: 0 0 18px rgba(232, 72, 85, 0.7); }
+}
+
+/* Hover states */
+.card-slot-empty:hover {
+  border-color: #9b5de5;
+  background: rgba(155, 93, 229, 0.08);
+}
+
+.card-slot:not(.card-slot-empty):hover {
+  transform: scale(1.03);
+}

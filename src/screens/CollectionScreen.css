@@ -1,0 +1,261 @@
+/* ============================================
+   COLLECTION SCREEN
+   ============================================ */
+
+.collection-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: url('/assets/backgrounds/collection_background.png') center center / cover no-repeat;
+  padding: 20px 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.collection-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 7, 12, 0.75);
+  pointer-events: none;
+}
+
+.collection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.collection-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: #f0f0f5;
+}
+
+.collection-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.progress-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #38b764;
+}
+
+.progress-label {
+  font-size: 0.7rem;
+  color: #6b6b80;
+}
+
+.collection-filters {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.collection-filters .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.collection-filters .filter-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b6b80;
+}
+
+.collection-filters .filter-group select {
+  background: #16161f;
+  border: 1px solid #2a2a3c;
+  border-radius: 8px;
+  color: #f0f0f5;
+  padding: 7px 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.collection-filters .filter-group select:hover {
+  border-color: #9b5de5;
+}
+
+.collection-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  overflow-y: auto;
+  padding: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.collection-item {
+  position: relative;
+  cursor: pointer;
+}
+
+.collection-item.not-owned {
+  filter: grayscale(100%);
+  opacity: 0.35;
+}
+
+.owned-count {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(7, 7, 12, 0.9);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  color: #f0c850;
+}
+
+.not-owned .owned-count {
+  color: #e84855;
+}
+
+/* Card Detail Modal */
+.card-detail {
+  display: flex;
+  gap: 28px;
+}
+
+.card-detail-display {
+  flex-shrink: 0;
+}
+
+.card-detail-info {
+  flex: 1;
+}
+
+.card-detail-info h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.rarity-text-common { color: #8b95a5; }
+.rarity-text-uncommon { color: #38b764; }
+.rarity-text-rare { color: #4ea8de; }
+.rarity-text-legendary { color: #f0c850; }
+.rarity-text-mythical { color: #b47aff; }
+.rarity-text-ritual { color: #e84855; }
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card-type,
+.card-rarity {
+  font-size: 0.85rem;
+  color: #6b6b80;
+  text-transform: capitalize;
+}
+
+.card-ability-detail {
+  background: #16161f;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.card-ability-detail h4 {
+  font-size: 0.7rem;
+  color: #6b6b80;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-ability-detail p {
+  color: #f0f0f5;
+  font-size: 0.95rem;
+}
+
+.card-flavor {
+  font-style: italic;
+  color: #6b6b80;
+  margin-bottom: 14px;
+}
+
+.card-stats-detail {
+  margin-bottom: 14px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid #2a2a3c;
+}
+
+.stat-label {
+  color: #6b6b80;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+}
+
+.stat-value.attack { color: #e84855; }
+.stat-value.health { color: #38b764; }
+
+.owned-info {
+  font-size: 0.95rem;
+  color: #a8a8b8;
+}
+
+.owned-value {
+  font-family: 'Orbitron', sans-serif;
+  color: #f0c850;
+  font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .collection-screen { padding: 16px; }
+  .collection-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .card-detail { flex-direction: column; gap: 20px; }
+  .card-detail-display { display: flex; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .collection-screen { padding: 12px; }
+  .collection-header { flex-wrap: wrap; gap: 10px; }
+  .collection-header h1 { font-size: 1.2rem; }
+  .collection-progress { width: 100%; align-items: center; }
+  .progress-text { font-size: 1rem; }
+  .collection-filters { gap: 8px; }
+  .collection-filters .filter-group { flex: 1; min-width: 100px; }
+  .collection-filters .filter-group label { font-size: 0.7rem; }
+  .collection-filters .filter-group select { width: 100%; padding: 6px 8px; font-size: 0.75rem; }
+  .collection-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+  .owned-count { font-size: 0.6rem; padding: 2px 8px; }
+  .card-detail-info h2 { font-size: 1.2rem; }
+}
+
+@media (max-width: 360px) {
+  .collection-grid { grid-template-columns: repeat(3, 1fr); }
+  .collection-filters { flex-direction: column; }
+  .collection-filters .filter-group { width: 100%; }
+}
